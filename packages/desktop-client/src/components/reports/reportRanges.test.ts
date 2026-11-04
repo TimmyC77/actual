@@ -361,3 +361,17 @@ describe('Weekly range validation', () => {
     ).toEqual(['2016-01-04', '2016-07-03', 'static']);
   });
 });
+
+describe('calculateSpendingReportTimeRange with budget months', () => {
+  it('keeps static months unchanged', () => {
+    const [compare, compareTo] = calculateSpendingReportTimeRange({
+      compare: '2016-10',
+      compareTo: '2016-09',
+      isLive: false,
+      budgetMonthStartDay: 27,
+    });
+
+    expect(compare).toBe('2016-10');
+    expect(compareTo).toBe('2016-09');
+  });
+});

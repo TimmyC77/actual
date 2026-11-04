@@ -65,8 +65,12 @@ export function showActivity({
           | 'yearFromDate');
   // Weeks and quarters have no single date value to match, so they are
   // filtered as a start-to-end date range instead.
+  // Budget-month intervals pass full day ranges (see custom-spreadsheet).
   const isDateOp =
-    interval === 'Weekly' || interval === 'Quarterly' || type !== 'time';
+    interval === 'Weekly' ||
+    interval === 'Quarterly' ||
+    type !== 'time' ||
+    monthUtils.isValidYearMonthDay(startDate);
   const drilldownFilter =
     field === 'tag' && bucketTagNames
       ? {
